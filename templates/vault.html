@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Password vault · SecurePass{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR STORAGE</p><h1>Password vault</h1><p class="muted">Entries are decrypted only after your vault is unlocked.</p></div><a class="primary" href="{{ url_for('vault_add') }}">+ Add credential</a></div>
+{% if entries %}
+<div class="entry-list">
+{% for entry, data in entries %}
+  <article class="entry-card">
+    <div class="entry-main"><h3>{{ data.site }}</h3><p class="muted">{{ data.username or 'No username saved' }}</p><details><summary>Reveal password</summary><code class="secret">{{ data.password }}</code></details>{% if data.notes %}<p class="small muted">{{ data.notes }}</p>{% endif %}</div>
+    <div class="entry-actions"><a href="{{ url_for('vault_edit', entry_id=entry.id) }}">Edit</a><form method="post" action="{{ url_for('vault_delete', entry_id=entry.id) }}" onsubmit="return confirm('Delete this vault entry?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-danger" type="submit">Delete</button></form></div>
+  </article>
+{% endfor %}
+</div>
+{% else %}<div class="empty panel"><h2>Your vault is empty</h2><p class="muted">Add a demo credential to get started.</p><a href="{{ url_for('vault_add') }}" class="primary">Add first credential</a></div>{% endif %}
+{% endblock %}

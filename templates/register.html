@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account · SecurePass{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">GET STARTED</p><h1>Create your vault</h1>
+  <p class="muted">Use a unique master password with at least 12 characters.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email address</label><input type="email" name="email" autocomplete="email" required maxlength="254">
+    <label>Master password</label><input type="password" name="master_password" autocomplete="new-password" required minlength="12">
+    <label>Confirm master password</label><input type="password" name="confirm_password" autocomplete="new-password" required minlength="12">
+    <button class="primary full" type="submit">Create account</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

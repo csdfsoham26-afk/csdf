@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if entry else 'Add' }} credential · SecurePass{% endblock %}
+{% block content %}
+<section class="form-card"><p class="eyebrow">ENCRYPTED STORAGE</p><h1>{{ 'Edit credential' if entry else 'Add a credential' }}</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Website or service</label><input name="site" required maxlength="200" value="{{ entry.site if entry else '' }}">
+  <label>Username or email</label><input name="username" maxlength="254" value="{{ entry.username if entry else '' }}">
+  <label>Password</label><input name="password" type="password" required value="{{ entry.password if entry else '' }}">
+  <label>Notes (optional)</label><textarea name="notes" rows="3">{{ entry.notes if entry else '' }}</textarea>
+  <div class="form-actions"><button class="primary" type="submit">Save securely</button><a class="secondary" href="{{ url_for('vault') }}">Cancel</a></div>
+</form></section>
+{% endblock %}

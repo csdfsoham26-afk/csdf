@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SecurePass{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Your security dashboard</h1><p class="muted">A quick look at your saved credentials.</p></div><a class="primary" href="{{ url_for('vault_add') }}">+ Add credential</a></div>
+<div class="stats">
+  <article class="stat-card"><span class="muted">Saved credentials</span><strong>{{ total }}</strong><small>Encrypted vault entries</small></article>
+  <article class="stat-card"><span class="muted">Weak passwords</span><strong>{{ weak }}</strong><small>Score below 3 out of 4</small></article>
+</div>
+<section class="panel"><h2>Security tools</h2><div class="tool-grid">
+  <a class="tool-card" href="{{ url_for('vault') }}"><span>01</span><h3>Password vault</h3><p>Manage saved website credentials.</p></a>
+  <a class="tool-card" href="{{ url_for('analyzer') }}"><span>02</span><h3>Strength analyzer</h3><p>Evaluate a made-up test password.</p></a>
+  <a class="tool-card" href="{{ url_for('generator') }}"><span>03</span><h3>Password generator</h3><p>Create a random password.</p></a>
+</div></section>
+<p class="small muted">For this project, use demo credentials only. Do not store your everyday passwords.</p>
+{% endblock %}

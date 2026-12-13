@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Password analyzer · SecurePass{% endblock %}
+{% block content %}
+<section class="form-card"><p class="eyebrow">CHECK A SAMPLE</p><h1>Password strength analyzer</h1>
+<p class="muted">Use only a made-up password. Do not enter a password you use for any real account. The test value is not saved in the vault or database.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Sample password</label><input type="password" name="candidate" required autocomplete="off"><button class="primary" type="submit">Analyze strength</button></form>
+{% if result %}<div class="result-card"><span class="muted">Strength score: {{ result.score }}/4</span><h2>{{ result.label }}</h2><p>{{ result.feedback }}</p></div>{% endif %}
+</section>
+{% endblock %}

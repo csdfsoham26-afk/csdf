@@ -1,0 +1,5 @@
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+argon2-cffi>=25,<26
+cryptography>=45,<52
+zxcvbn>=4.5,<5

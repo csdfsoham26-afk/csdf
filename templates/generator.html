@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Password generator · SecurePass{% endblock %}
+{% block content %}
+<section class="form-card"><p class="eyebrow">RANDOM GENERATION</p><h1>Password generator</h1><p class="muted">Generated using Python's cryptographically secure secrets module.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Password length (12–64)</label><input type="number" name="length" min="12" max="64" value="20"><button class="primary" type="submit">Generate password</button></form>
+{% if generated %}<div class="result-card"><span class="muted">Your generated password</span><code class="generated">{{ generated }}</code><p class="small muted">Copy it somewhere safe. This generated value is not saved automatically.</p></div>{% endif %}
+</section>
+{% endblock %}

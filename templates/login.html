@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login · SecurePass{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">WELCOME BACK</p><h1>Unlock your vault</h1>
+  <p class="muted">Your master password is used to unlock your encrypted vault.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email address</label><input type="email" name="email" autocomplete="username" required>
+    <label>Master password</label><input type="password" name="master_password" autocomplete="current-password" required>
+    <button class="primary full" type="submit">Log in</button>
+  </form>
+  <p class="muted center">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}
